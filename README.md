@@ -1,24 +1,46 @@
 # My Ledger
 
-Build ledger app
+A simple personal ledger for tracking income and expenses in euro. Everything runs and stays in your browser: transactions are saved to localStorage, so there is no account, no server, and nothing leaves your device.
 
-This project was built with [Lovable](https://lovable.dev).
+## What it does
 
-## Build with Lovable
+- Shows total balance, total income and total expenses
+- Lists transactions with category, description and date
+- Add a transaction: income or expense, an amount, a category from a fixed list (salary, freelance, food, transport, utilities, and so on), and a description
+- Delete a transaction
+- Saves automatically to the browser's localStorage
+- Seeds five example transactions on first run so the app isn't empty
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/adb31187-2845-4bfe-8a70-dddb0b46af05).
+## Limitations
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+- Amounts are always shown in euro (en-IE formatting); there is no currency setting
+- New transactions are dated today; you can't pick a date
+- No editing, no export or import, and no sync between devices or browsers
+- Clearing the browser's site data deletes the ledger
+
+## Tech stack
+
+- React 18, TypeScript, Vite (SWC)
+- Tailwind CSS with shadcn/ui (Radix primitives)
+- react-router-dom, date-fns, lucide-react
+- Vitest and Testing Library for tests
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Requires Node.js and npm.
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+npm install
 npm run dev
+```
+
+The dev server runs on http://localhost:8080.
+
+Other scripts:
+
+```sh
+npm run build    # production build
+npm run preview  # preview the production build
+npm run lint     # ESLint
+npm run test     # Vitest
 ```
