@@ -4,6 +4,7 @@ import { Transaction, Category } from '@/types/ledger';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import { formatCurrency } from '@/lib/format';
 
 interface TransactionListProps {
   transactions: Transaction[];
@@ -39,14 +40,6 @@ const categoryLabels: Record<Category, string> = {
 };
 
 export function TransactionList({ transactions, onDelete }: TransactionListProps) {
-  const formatCurrency = (amount: number) => {
-    return new Intl.NumberFormat('en-US', {
-      style: 'currency',
-      currency: 'USD',
-      minimumFractionDigits: 2,
-    }).format(amount);
-  };
-
   if (transactions.length === 0) {
     return (
       <Card className="glass-card p-8 rounded-2xl text-center">
