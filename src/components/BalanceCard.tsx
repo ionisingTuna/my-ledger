@@ -1,5 +1,6 @@
 import { TrendingUp, TrendingDown, Wallet } from 'lucide-react';
 import { Card } from '@/components/ui/card';
+import { formatCurrency } from '@/lib/format';
 
 interface BalanceCardProps {
   balance: number;
@@ -8,14 +9,6 @@ interface BalanceCardProps {
 }
 
 export function BalanceCard({ balance, totalIncome, totalExpenses }: BalanceCardProps) {
-  const formatCurrency = (amount: number) => {
-    return new Intl.NumberFormat('en-US', {
-      style: 'currency',
-      currency: 'USD',
-      minimumFractionDigits: 2,
-    }).format(amount);
-  };
-
   return (
     <div className="grid gap-4 md:grid-cols-3">
       {/* Total Balance */}
