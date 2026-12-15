@@ -2,27 +2,41 @@
 
 A simple personal ledger for tracking income and expenses in euro. Everything runs and stays in your browser: transactions are saved to localStorage, so there is no account, no server, and nothing leaves your device.
 
+Live app: https://tidy-tally-trail.lovable.app
+
 ## What it does
 
-- Shows total balance, total income and total expenses
-- Lists transactions with category, description and date
-- Add a transaction: income or expense, an amount, a category from a fixed list (salary, freelance, food, transport, utilities, and so on), and a description
-- Delete a transaction
-- Saves automatically to the browser's localStorage
-- Seeds five example transactions on first run so the app isn't empty
+- Total balance, total income and total expenses (all time), plus income, expenses and net for the current month
+- Add, edit and delete transactions, with undo on delete
+- Pick any date for a transaction, not just today
+- Categories for income (salary, freelance, investment, gift, other) and expenses (food, transport, utilities, entertainment, shopping, healthcare, other)
+- Transactions grouped by month, each month labelled with its net
+- Search descriptions, filter by type and category; the filtered count and net are shown
+- Backup to a JSON file, import a backup (replaces the current ledger), and export CSV for spreadsheets
+- Light and dark mode, following your device by default
+- Keyboard shortcut: press `N` to add a transaction
+- Starts empty. Example transactions are one click away if you want to look around first
+
+Amounts accept both `12.50` and `12,50`, and are rounded to whole cents so totals never drift.
+
+## Your data
+
+- Stored in the browser's localStorage under `my-ledger:transactions:v1`, on this device only
+- Open tabs stay in sync
+- Clearing the browser's site data deletes the ledger, so download a JSON backup now and then. Importing a backup replaces the current ledger and reports any invalid entries it skipped
+- If saved data cannot be read, the app starts empty, shows a warning, and keeps the unreadable data aside under `my-ledger:transactions:corrupt-backup` instead of overwriting it
 
 ## Limitations
 
 - Amounts are always shown in euro (en-IE formatting); there is no currency setting
-- New transactions are dated today; you can't pick a date
-- No editing, no export or import, and no sync between devices or browsers
-- Clearing the browser's site data deletes the ledger
+- One ledger per browser profile; no accounts, no sync between devices except by backup file
+- No recurring transactions, budgets or charts yet
 
 ## Tech stack
 
 - React 18, TypeScript, Vite (SWC)
 - Tailwind CSS with shadcn/ui (Radix primitives)
-- react-router-dom, date-fns, lucide-react
+- react-router-dom, date-fns, lucide-react, next-themes
 - Vitest and Testing Library for tests
 
 ## Development
@@ -39,8 +53,13 @@ The dev server runs on http://localhost:8080.
 Other scripts:
 
 ```sh
-npm run build    # production build
-npm run preview  # preview the production build
-npm run lint     # ESLint
-npm run test     # Vitest
+npm run build      # production build into dist/
+npm run preview    # preview the production build
+npm run lint       # ESLint
+npm run typecheck  # TypeScript, no emit
+npm run test       # Vitest
 ```
+
+## Deploying
+
+It is a static site. `npm run build` produces `dist/`, which any static host can serve (the live app runs on Lovable). There are no environment variables and no backend to configure.
