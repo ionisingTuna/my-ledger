@@ -2,7 +2,7 @@
 
 A simple personal ledger for tracking income and expenses in euro. Everything runs and stays in your browser: transactions are saved to localStorage, so there is no account, no server, and nothing leaves your device.
 
-Live app: https://tidy-tally-trail.lovable.app
+[Open My Ledger](https://tidy-tally-trail.lovable.app)
 
 ## What it does
 
@@ -62,4 +62,4 @@ npm run test       # Vitest
 
 ## Deploying
 
-It is a static site. `npm run build` produces `dist/`, which any static host can serve (the live app runs on Lovable). There are no environment variables and no backend to configure.
+It is a static site. `npm run build` produces `dist/`, which any static host can serve. There are no environment variables and no backend to configure.
