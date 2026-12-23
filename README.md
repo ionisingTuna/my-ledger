@@ -69,3 +69,23 @@ npm run test       # Vitest
 ## Deploying
 
 It is a static site. `npm run build` produces `dist/`, which any static host can serve. There are no environment variables and no backend to configure.
+
+## Architecture
+
+```mermaid
+flowchart TD
+    A["React ledger view: forms, filters and totals"] --> B["useLedger: transaction state and updates"]
+    B --> C["ledger-io: validate and convert stored transactions"]
+    C <-->|"Save on the current device"| D["Browser localStorage"]
+    B <-->|"User-controlled transfer"| E["JSON backup and restore; CSV export"]
+```
+
+## Local setup
+
+```mermaid
+flowchart TD
+    A["Node.js and npm"] --> B["npm ci"]
+    B --> C["npm run dev: local ledger"]
+    B --> D["npm run test"]
+    B --> E["npm run build: static dist output"]
+```
