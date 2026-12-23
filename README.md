@@ -1,5 +1,7 @@
 # My Ledger
 
+> Promo video: [Watch the 8 second promo](promo/promo.mp4)
+
 A simple personal ledger for tracking income and expenses in euro. Everything runs and stays in your browser: transactions are saved to localStorage, so there is no account, no server, and nothing leaves your device.
 
 [Open My Ledger](https://tidy-tally-trail.lovable.app)
