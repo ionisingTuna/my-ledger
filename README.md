@@ -4,6 +4,12 @@ A simple personal ledger for tracking income and expenses in euro. Everything ru
 
 [Open My Ledger](https://tidy-tally-trail.lovable.app)
 
+## Screenshots
+
+![My Ledger dashboard with euro balances and five example transactions](./sample-ledger.png)
+
+Captured with the built-in example transactions, not personal financial data.
+
 ## What it does
 
 - Total balance, total income and total expenses (all time), plus income, expenses and net for the current month
