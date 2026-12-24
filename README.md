@@ -2,8 +2,6 @@
 
 A simple personal ledger for tracking income and expenses in euro. Everything runs and stays in your browser: transactions are saved to localStorage, so there is no account, no server, and nothing leaves your device.
 
-[Open My Ledger](https://tidy-tally-trail.lovable.app)
-
 ## Screenshots
 
 ![My Ledger dashboard with euro balances and five example transactions](./sample-ledger.png)
